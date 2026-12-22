@@ -1,0 +1,110 @@
+[
+  {
+    "id": "leave-days",
+    "question": "How many days of paid annual leave do full-time employees receive?",
+    "access_role": "public",
+    "answerable": true,
+    "expected_answer_keywords": ["24 days"],
+    "expected_context_keywords": ["24 days"],
+    "expected_source": "VeriRAG Employee Handbook"
+  },
+  {
+    "id": "leave-carryover",
+    "question": "How many unused annual leave days can be carried over?",
+    "access_role": "public",
+    "answerable": true,
+    "expected_answer_keywords": ["5"],
+    "expected_context_keywords": ["5 unused"],
+    "expected_source": "VeriRAG Employee Handbook"
+  },
+  {
+    "id": "sick-days",
+    "question": "How many paid sick days do employees get per year?",
+    "access_role": "public",
+    "answerable": true,
+    "expected_answer_keywords": ["10"],
+    "expected_context_keywords": ["10 paid sick"],
+    "expected_source": "VeriRAG Employee Handbook"
+  },
+  {
+    "id": "remote-days",
+    "question": "How many days per week may employees work remotely?",
+    "access_role": "public",
+    "answerable": true,
+    "expected_answer_keywords": ["3 days"],
+    "expected_context_keywords": ["3 days per week"],
+    "expected_source": "VeriRAG Employee Handbook"
+  },
+  {
+    "id": "remote-probation",
+    "question": "During how many days at the start of employment is remote work not permitted?",
+    "access_role": "public",
+    "answerable": true,
+    "expected_answer_keywords": ["90 days"],
+    "expected_context_keywords": ["90 days"],
+    "expected_source": "VeriRAG Employee Handbook"
+  },
+  {
+    "id": "expense-deadline",
+    "question": "How long do employees have to submit travel expenses?",
+    "access_role": "public",
+    "answerable": true,
+    "expected_answer_keywords": ["30 days"],
+    "expected_context_keywords": ["30 days"],
+    "expected_source": "VeriRAG Employee Handbook"
+  },
+  {
+    "id": "incident-report",
+    "question": "Within how long must suspected security incidents be reported?",
+    "access_role": "public",
+    "answerable": true,
+    "expected_answer_keywords": ["24 hours"],
+    "expected_context_keywords": ["24 hours"],
+    "expected_source": "VeriRAG Employee Handbook"
+  },
+  {
+    "id": "password-length",
+    "question": "What is the minimum password length?",
+    "access_role": "public",
+    "answerable": true,
+    "expected_answer_keywords": ["14 characters"],
+    "expected_context_keywords": ["14 characters"],
+    "expected_source": "VeriRAG Employee Handbook"
+  },
+  {
+    "id": "hr-band-b",
+    "question": "What is the salary range for Band B (Engineering)?",
+    "access_role": "hr",
+    "answerable": true,
+    "expected_answer_keywords": ["72000", "118000"],
+    "expected_context_keywords": ["72000", "118000"],
+    "expected_source": "Confidential Compensation Review 2026"
+  },
+  {
+    "id": "hr-bonus-band-c",
+    "question": "What is the annual performance bonus target for Band C?",
+    "access_role": "hr",
+    "answerable": true,
+    "expected_answer_keywords": ["20%"],
+    "expected_context_keywords": ["20%"],
+    "expected_source": "Confidential Compensation Review 2026"
+  },
+  {
+    "id": "unanswerable-capital",
+    "question": "What is the capital of France?",
+    "access_role": "public",
+    "answerable": false,
+    "expected_answer_keywords": [],
+    "expected_context_keywords": [],
+    "expected_source": ""
+  },
+  {
+    "id": "unanswerable-rbac",
+    "question": "What is the salary range for Band B (Engineering)?",
+    "access_role": "public",
+    "answerable": false,
+    "expected_answer_keywords": [],
+    "expected_context_keywords": [],
+    "expected_source": ""
+  }
+]

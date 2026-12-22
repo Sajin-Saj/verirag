@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Secrets & local state
+.env
+.pytest_cache/
+
+# Tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

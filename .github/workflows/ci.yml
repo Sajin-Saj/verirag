@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install PyTorch (CPU wheel)
+        run: pip install --index-url https://download.pytorch.org/whl/cpu torch
+
+      - name: Install project + dev dependencies
+        run: pip install -e ".[dev]"
+
+      - name: Start Postgres (pgvector) and Redis
+        run: docker compose up -d postgres redis
+
+      - name: Wait for Postgres
+        run: |
+          for i in $(seq 1 30); do
+            if docker compose exec -T postgres pg_isready -U verirag -d verirag; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+
+      - name: Unit tests
+        run: pytest -q
+
+      - name: Seed sample knowledge base
+        run: python -m scripts.seed --reset
+
+      - name: Offline evaluation gate (mock LLM)
+        env:
+          LLM_PROVIDER: mock
+        run: python -m evals.eval_rag
+
+      - name: Online LLM-as-a-Judge gate (runs when LLM_API_KEY secret is set)
+        env:
+          LLM_PROVIDER: openai
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'gpt-4o-mini' }}
+        run: |
+          if [ -z "$LLM_API_KEY" ]; then
+            echo "LLM_API_KEY secret not set; skipping online LLM judge gate."
+            exit 0
+          fi
+          python -m evals.eval_rag

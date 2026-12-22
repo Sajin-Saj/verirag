@@ -1,0 +1,60 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: verirag-postgres
+    environment:
+      POSTGRES_USER: verirag
+      POSTGRES_PASSWORD: verirag
+      POSTGRES_DB: verirag
+    ports:
+      # 5432 on the host is often used by a local PostgreSQL install, so expose ours on 55433.
+      - "55433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./app/db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U verirag -d verirag"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: verirag-redis
+    ports:
+      # 6379 on the host is already used by a local Redis install, so we expose ours on 6380.
+      - "6380:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    container_name: verirag-api
+    env_file:
+      - .env
+    environment:
+      # Inside the Compose network, services talk to each other on their internal ports.
+      DATABASE_URL: postgresql+asyncpg://verirag:verirag@postgres:5432/verirag
+      REDIS_URL: redis://redis:6379/0
+      DEVICE: ${DEVICE:-cpu}
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
